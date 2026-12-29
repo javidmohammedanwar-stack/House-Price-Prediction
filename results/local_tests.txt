@@ -1,0 +1,13 @@
+test_bad_month_count_refused (test_regression.RegressionTests.test_bad_month_count_refused) ... ok
+test_bad_source_refused (test_regression.RegressionTests.test_bad_source_refused) ... ok
+test_chronological_partition_no_month_overlap (test_regression.RegressionTests.test_chronological_partition_no_month_overlap) ... ok
+test_feature_allowlist (test_regression.RegressionTests.test_feature_allowlist) ... ok
+test_location_overlap (test_regression.RegressionTests.test_location_overlap) ... ok
+test_metrics_known_values (test_regression.RegressionTests.test_metrics_known_values) ... ok
+test_models_fit_and_predict (test_regression.RegressionTests.test_models_fit_and_predict) ... ok
+test_real_dataset_integrity (test_regression.RegressionTests.test_real_dataset_integrity) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.372s
+
+OK
