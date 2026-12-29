@@ -1,0 +1,103 @@
+{
+  "duplicate_rows_excluding_id": 0,
+  "features": [
+    "X2 house age",
+    "X3 distance to the nearest MRT station",
+    "X4 number of convenience stores",
+    "X5 latitude",
+    "X6 longitude"
+  ],
+  "missing_cells": 0,
+  "rows": 414,
+  "seed": 42,
+  "selected": "random_forest",
+  "splits": {
+    "test": {
+      "first_month": 2013.5,
+      "last_month": 2013.5833333,
+      "mean_target": 38.607142857142854,
+      "median_target": 38.150000000000006,
+      "rows": 70
+    },
+    "train": {
+      "first_month": 2012.6666667,
+      "last_month": 2013.25,
+      "mean_target": 37.29844357976654,
+      "median_target": 38.3,
+      "rows": 257
+    },
+    "validation": {
+      "first_month": 2013.3333333,
+      "last_month": 2013.4166667,
+      "mean_target": 39.48965517241379,
+      "median_target": 40.1,
+      "rows": 87
+    }
+  },
+  "test": {
+    "location_diagnostics": {
+      "exact_coordinates_seen": {
+        "mae": 4.52978674431089,
+        "rows": 38
+      },
+      "exact_coordinates_unseen": {
+        "mae": 7.329853696234831,
+        "rows": 32
+      }
+    },
+    "median_baseline": {
+      "mae": 12.085714285714284,
+      "mean_signed_error": 0.24285714285713708,
+      "median_absolute_error": 11.6,
+      "r2": -0.0002853105775932896,
+      "rmse": 14.379834590743485
+    },
+    "relative_mae_reduction": 0.51928225228921,
+    "selected_model": {
+      "mae": 5.80981735090469,
+      "mean_signed_error": -4.261080422468981,
+      "median_absolute_error": 3.893624020077123,
+      "r2": 0.6661166425140164,
+      "rmse": 8.307863089432196
+    }
+  },
+  "test_rows_with_exact_coordinates_in_development": 38,
+  "units": "10,000 TWD per ping (approximately 3.3 square metres)",
+  "validation": {
+    "hist_gradient_boosting": {
+      "mae": 5.803681232045451,
+      "mean_signed_error": -0.8224831302946466,
+      "median_absolute_error": 4.274682003045399,
+      "r2": 0.49733713051585493,
+      "rmse": 11.133255932315043
+    },
+    "median_baseline": {
+      "mae": 11.362068965517242,
+      "mean_signed_error": -1.1896551724137958,
+      "median_absolute_error": 8.300000000000004,
+      "r2": -0.005739507330302818,
+      "rmse": 15.748041294005459
+    },
+    "random_forest": {
+      "mae": 5.600321375166053,
+      "mean_signed_error": -1.065865237385615,
+      "median_absolute_error": 3.6026432949403286,
+      "r2": 0.5355010611314053,
+      "rmse": 10.702276149544092
+    },
+    "ridge": {
+      "mae": 6.716636261993554,
+      "mean_signed_error": -0.718673693647314,
+      "median_absolute_error": 4.403848217812174,
+      "r2": 0.4314890350609272,
+      "rmse": 11.840041167729261
+    }
+  },
+  "versions": {
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "python": "3.12.16",
+    "scikit_learn": "1.8.0"
+  },
+  "workbook_sha256": "597d72fcc6c0539e6035a033ddb387db48fff3fb1f3c98fee31fe081c64a9059"
+}
