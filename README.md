@@ -12,14 +12,24 @@ Yeh, I. (2018). *Real Estate Valuation* [Dataset]. UCI Machine Learning Reposito
 
 The exact original workbook contains 414 observations, six upstream input attributes, a record ID and a target. No raw records, precise coordinates, original training materials or trained model files are distributed in this repository. The local downloader verifies archive and workbook SHA-256.
 
+## Architecture and toolkit
+
+Python, pandas, NumPy and scikit-learn.
+
+```text
+Official workbook → checksum + schema checks → chronological splits
+   → median / Ridge / forest / boosting → validation selection
+   → final temporal holdout → aggregate errors
+```
+
 ## Run locally
 
-Tested in the existing Python 3.12.16 environment with pinned scientific dependencies. A fresh package install and GitHub Actions have not yet been verified.
+Tested in the existing Python 3.12.16 environment with pinned scientific dependencies. The historical real-data run passed all eight local tests. The public [GitHub Actions run](https://github.com/javidmohammedanwar-stack/House-Price-Prediction/actions/runs/52454233657/job/162267437042) passed seven tests and skipped the real-data integrity test; it does not independently reproduce the data-dependent results.
 
 ```bash
 python -m venv .venv
 # Linux/macOS: source .venv/bin/activate
-# Windows PowerShell: .venv\Scripts\Activate.ps1
+# Windows PowerShell: .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 python -m src.fetch_data
 python -m unittest discover -s tests -v
@@ -46,6 +56,14 @@ Random Forest achieved validation MAE 5.6003 and was selected. Values below are 
 MAE reduction versus baseline: **51.93%**. R² is not classification accuracy. The negative mean signed error indicates the model tends to underpredict on this holdout.
 
 38/70 test records share exact coordinates with development records. MAE was 4.5298 for these records versus 7.3299 for the 32 records without exact repetitions. This post-hoc diagnostic was not used for model selection. The test is temporal, not a geographically independent validation. Do not extrapolate to other cities, time periods, or real property purchase decisions.
+
+![MAE comparison: median baseline 12.0857; Random Forest 5.8098. Lower is better.](benchmark.png)
+
+## Business and learning insights
+
+A baseline comparison makes error reduction interpretable. The underprediction and coordinate overlap show why chronological testing alone is insufficient to establish generalization to new locations. This is a historical learning exercise, not a valuation service.
+
+Next steps: spatially separated validation, more recent appropriately licensed data, uncertainty reporting and segment-level error analysis.
 
 See [methodology](docs/METHODOLOGY.md), [aggregate results](results/metrics.json) and [test evidence](docs/TEST_EVIDENCE.md).
 
